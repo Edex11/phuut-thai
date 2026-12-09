@@ -1,10 +1,10 @@
 // Phûut offline support: app files are cached on first visit, fonts as they load.
 // Bump VERSION whenever index.html changes so phones pick up the new copy.
-const VERSION = 'phuut-v9';
-const APP = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
+const VERSION = 'phuut-v10';
+const APP = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icons/teal-180.png', './icons/teal-192.png', './icons/teal-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(APP)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(APP.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -20,7 +20,7 @@ self.addEventListener('fetch', e => {
 
   // Pages: network first so updates arrive, cached copy when offline.
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req)
+    e.respondWith(fetch(req, { cache: 'no-cache' })
       .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return res; })
       .catch(() => caches.match('./index.html')));
     return;
