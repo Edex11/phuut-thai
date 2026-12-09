@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Phuut Learn Thai</title>
 <meta name="claude:search" content="A Thai language learning app with ten illustrated programs, from greetings, food and travel to shopping, health, family, time and the Thai alphabet. Learners hear each word spoken, answer picture-free quizzes, match pairs, build sentences, review flashcards and track streaks, XP and mastery. It is tuned for iPhone, with a translucent tab bar, swipeable flashcards and home-screen install, and looks like a modern mobile learning app in magenta and saffron, with tone charts and a consonant-class infographic, similar to Duolingo-style courses.">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,7 +32,7 @@
 --mid:light-dark(#66708a,#a3adc7);--low:light-dark(#2f6fd6,#6fa4ff);--fal:light-dark(#d23a3f,#ff7378);--hig:light-dark(#c97a00,#ffbf3d);--ris:light-dark(#138c5c,#43d498);
 --r:22px;--sh:0 1px 0 var(--line),0 8px 24px -14px rgb(120 20 70/.35)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}
 html,body{height:100%}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -637,6 +637,8 @@ function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
 const P=[...Array(140)].map(()=>({x:w/2+(Math.random()-.5)*w*.3,y:h*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*13-4,r:Math.random()*6+4,c:cols[Math.random()*5|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));let f=0;
 (function tick(){x.clearRect(0,0,w,h);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++f<160)requestAnimationFrame(tick);else x.clearRect(0,0,w,h)})()}
 
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
 render();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude\.(ai|site)|claudeusercontent/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }

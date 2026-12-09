@@ -1,6 +1,6 @@
 // Phûut offline support: app files are cached on first visit, fonts as they load.
 // Bump VERSION whenever index.html changes so phones pick up the new copy.
-const VERSION = 'phuut-v3';
+const VERSION = 'phuut-v4';
 const APP = ['./', './index.html', './manifest.webmanifest', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {
