@@ -1,7 +1,7 @@
 {
   "name": "Phûut: Learn Thai",
   "short_name": "Phûut",
-  "description": "Learn to speak Thai with 10 illustrated programs, spoken audio, quizzes, flashcards and progress tracking.",
+  "description": "Learn to speak Thai with 16 illustrated programs, spoken audio, quizzes, flashcards and progress tracking.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

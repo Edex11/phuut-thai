@@ -2,7 +2,7 @@
 
 A mobile-first Thai course that runs in the browser and installs on iPhone like an app.
 
-- 10 programs, 30 lessons, 120 words: greetings, numbers, food, travel, daily life, shopping, time, family, health and the Thai alphabet
+- 16 programs, 48 lessons, 192 words: greetings, numbers, food, travel, daily life, shopping, time, family, health, the Thai alphabet, hotels, colours & clothes, temples & culture, weather, Thai massage and making friends
 - Spoken audio for every word, with a slow mode
 - Quizzes, listening, matching pairs and sentence building
 - Flashcards you swipe, and a review queue for words you keep missing
