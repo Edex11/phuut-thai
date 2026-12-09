@@ -31,6 +31,8 @@
 --ok:light-dark(#128a5a,#3fd394);--okb:light-dark(#e3f7ee,#0f2c20);--bad:light-dark(#d23a3f,#ff7378);--badb:light-dark(#fde8e8,#3a1517);
 --mid:light-dark(#66708a,#a3adc7);--low:light-dark(#2f6fd6,#6fa4ff);--fal:light-dark(#d23a3f,#ff7378);--hig:light-dark(#c97a00,#ffbf3d);--ris:light-dark(#138c5c,#43d498);
 --r:22px;--sh:0 1px 0 var(--line),0 8px 24px -14px rgb(120 20 70/.35)}
+:root{--sbar:light-dark(#d61f69,#150a14);--band:light-dark(#d61f69,#a8124f)}
+:root.home{--sbar:var(--band)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;touch-action:manipulation}
 html,body{height:100%}
@@ -153,7 +155,7 @@ details.words summary{cursor:pointer;font:600 15px Prompt;color:var(--pk);min-he
 input[type=range]{accent-color:var(--pk);width:200px;height:44px}
 .note{font-size:14px;color:var(--mut)}
 /* lesson */
-.lesson{position:fixed;inset:0;height:100vh;height:100dvh;background:var(--bg);z-index:50;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
+.lesson{position:fixed;inset:0;background:var(--bg);height:100vh;height:100dvh;background:var(--bg);z-index:50;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
 .lesson[hidden]{display:none}
 .lbar{display:flex;align-items:center;gap:14px;padding:14px max(4vw,16px,env(safe-area-inset-right,0px)) 14px max(4vw,16px,env(safe-area-inset-left,0px));max-width:760px;width:100%;margin:0 auto}
 .lbar .bar{flex:1;height:14px;color:var(--ink)}
@@ -231,14 +233,20 @@ input[type=range]{accent-color:var(--pk);width:200px;height:44px}
  .nav{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:4px max(6px,env(safe-area-inset-right,0px)) max(4px,calc(env(safe-area-inset-bottom,0px) - 14px)) max(6px,env(safe-area-inset-left,0px));border-right:0;border-top:.5px solid var(--line);z-index:40;gap:0;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
  .nav a.on{background:none}
  .nav a.on svg{transform:scale(1.08)}
- :root.standalone .ibar{display:flex;position:fixed;top:0;left:0;right:0;z-index:39;height:env(safe-area-inset-top,0px);align-items:flex-end;justify-content:center;font:600 16px Prompt;color:transparent;overflow:hidden;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);transition:height .2s,color .2s}
- :root.standalone .ibar.on{height:calc(36px + env(safe-area-inset-top,0px));padding-bottom:8px;color:var(--ink);border-bottom:.5px solid var(--line)}
+ :root.standalone .ibar{display:flex;position:fixed;top:0;left:0;right:0;z-index:39;height:env(safe-area-inset-top,0px);align-items:flex-end;justify-content:center;font:600 16px Prompt;color:transparent;overflow:hidden;background:var(--sbar);transition:height .2s,color .2s}
+ :root.standalone .ibar.on{height:calc(36px + env(safe-area-inset-top,0px));padding-bottom:8px;color:#fff}
+ :root.standalone .lesson{background:linear-gradient(var(--sbar) env(safe-area-inset-top,0px),var(--bg) env(safe-area-inset-top,0px))}
+ :root.standalone main{padding-top:env(safe-area-inset-top,0px)}
+ :root.standalone:not(.home) main{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
+ :root.standalone .hometop{margin:0 calc(-1 * max(16px,env(safe-area-inset-right,0px))) 18px calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:2px max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px));background:var(--band);color:#fff;border-radius:0 0 28px 28px}
+ :root.standalone .hometop .mut{color:rgb(255 255 255/.85)}
+ :root.standalone .hometop .chip{background:rgb(255 255 255/.18);color:#fff}
  .logo{display:none}
  .nav a{flex-direction:column;gap:1px;font-size:11px;padding:3px 2px;flex:1;justify-content:center;min-height:48px}
  .nav a svg{width:25px;height:25px}
  .nav .badge{position:absolute;margin:0 0 0 22px;transform:translateY(-14px);font-size:11px;padding:0 6px}
  .nav a{position:relative}
- main{padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(80px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+ main{padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(80px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
  .unit{grid-template-columns:minmax(0,1fr)}.unit .art{min-height:0;aspect-ratio:400/260}
 }
 @media(max-width:820px){.pchips{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;scroll-padding-left:16px}}
@@ -447,11 +455,11 @@ const ring=(v,max,lab,size=132)=>{const r=56,c=2*Math.PI*r,p=Math.min(1,max?v/ma
 const spk=(t,sm)=>`<button class="spk${sm?' sm':''}" data-say="${esc(t)}" aria-label="Play ${esc(t)}">${I.spk}</button>`;
 function hello(){const h=new Date().getHours();return h<12?'Good morning':h<18?'Good afternoon':'Good evening'}
 function vHome(){const[nu,nl]=nextLesson(),u=UNITS[nu],dayN=Math.floor(Date.now()/864e5),wd=ALL[dayN%ALL.length],st=streak(),td=today();
-return`${S.fresh?`<div class="welcome"><h2>Welcome! Let’s set you up</h2><p>Thai adds a polite word to the end of sentences. Which one should lessons use for you?</p>
+return`<div class="top hometop"><div><p class="mut">${hello()} · <span class="th">สวัสดี</span></p><h1>${td>=S.goal?'Goal reached. Keep the momentum':'Ready for today’s Thai?'}</h1></div>
+<div class="chips"><span class="chip" title="Day streak">${I.flame}${st} day${st===1?'':'s'}</span><span class="chip" title="Total XP">${I.bolt}${S.xp.toLocaleString()} XP</span></div></div>
+${S.fresh?`<div class="welcome"><h2>Welcome! Let’s set you up</h2><p>Thai adds a polite word to the end of sentences. Which one should lessons use for you?</p>
 <div class="row"><div class="seg" role="group" aria-label="Polite form"><button data-g="m" class="${S.g==='m'?'on':''}">ครับ khráp</button><button data-g="f" class="${S.g==='f'?'on':''}">ค่ะ khâ</button></div>
 <div class="seg" role="group" aria-label="Daily goal">${[10,20,30,50].map(n=>`<button data-goal="${n}" class="${S.goal===n?'on':''}">${n} XP a day</button>`).join('')}</div></div></div>`:''}
-<div class="top"><div><p class="mut">${hello()} · <span class="th">สวัสดี</span></p><h1>${td>=S.goal?'Goal reached. Keep the momentum':'Ready for today’s Thai?'}</h1></div>
-<div class="chips"><span class="chip" title="Day streak">${I.flame}${st} day${st===1?'':'s'}</span><span class="chip" title="Total XP">${I.bolt}${S.xp.toLocaleString()} XP</span></div></div>
 <div class="grid">
 <div class="card hero span2"><div class="txt"><span class="kick">Program ${nu+1} · ${esc(u.title)}</span><h2>${LESSONS[nl]}</h2><p style="opacity:.9">${esc(u.blurb)}</p>
 <div class="bar" style="color:#fff"><i style="width:${uPct(nu)}%"></i></div><span class="kick">${uPct(nu)}% of program complete</span>
@@ -535,7 +543,7 @@ const V={home:vHome,learn:vLearn,review:vReview,guides:vGuides,progress:vProgres
 let cur='home';
 function render(){const h=location.hash.slice(1);cur=V[h]?h:'home';$('#view').innerHTML=V[cur]();
 document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===cur));
-const n=weak().length,b=$('#rvb');b.hidden=!n;b.textContent=n;
+document.documentElement.classList.toggle('home',cur==='home');const n=weak().length,b=$('#rvb');b.hidden=!n;b.textContent=n;
 requestAnimationFrame(()=>document.querySelectorAll('.ring .fg').forEach(c=>c.style.strokeDashoffset=c.dataset.off));
 if(cur==='guides')drawTones()}
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
